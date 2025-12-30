@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id              Int       @id @default(autoincrement())
+  name            String
+  description     String
+  price           Float
+  total_stock     Int
+  sale_starts_at  DateTime
+  sale_ends_at    DateTime
+  created_at      DateTime  @default(now())
+
+  orders          Order[]
+  inventoryEvents InventoryEvent[]
+}
+
+model Order {
+  id              Int      @id @default(autoincrement())
+  userId    Int
+  product_id      Int
+  customer_email  String
+  quantity        Int
+  status          String
+  hold_expires_at DateTime
+  created_at      DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  product         Product  @relation(fields: [product_id], references: [id])
+}
+
+model InventoryEvent {
+  id          Int      @id @default(autoincrement())
+  product_id  Int
+  type        String
+  delta       Int
+  metadata    Json?
+  created_at  DateTime @default(now())
+
+  product     Product  @relation(fields: [product_id], references: [id])
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  age       Int?
+  address   String?
+  mobile    String
+  email     String   @unique
+  password  String
+  role      String   // "user" | "admin"
+  createdAt DateTime @default(now())
+}
+

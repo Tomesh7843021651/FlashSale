@@ -1,0 +1,44 @@
+PHASE 1: Project Setup
+Initialize Node project
+Install Express, Prisma
+Setup PostgreSQL
+Setup Redis
+Basic server running
+
+PHASE 2: Database
+Define Prisma schema
+Run migrations
+Seed dummy products
+
+PHASE 3: Core APIs
+Live products API
+Product detail API
+
+PHASE 4: Inventory Hold (MOST IMPORTANT)
+Redis locking
+Create hold API
+Race safety testing
+
+PHASE 5: Checkout
+
+Confirm order API
+
+Expiry handling
+
+PHASE 6: Background Job
+
+Auto expiry cleanup
+
+Inventory restoration
+
+PHASE 7: Admin Metrics
+
+Aggregation queries
+
+Admin API
+
+PHASE 8: Polishing
+
+Error handling
+
+README explanation

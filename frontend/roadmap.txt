@@ -1,0 +1,138 @@
+Frontend Roadmap (React + Vite + Tailwind + React Query)
+Phase 1 — Storefront (Core User Flow) [Already started]
+
+Goal: Show live products, countdown, stock, and allow Buy → Hold.
+
+Pages & Routes
+
+/ → Storefront
+
+/checkout/:orderId → Checkout page
+
+/admin → Admin console (Phase 3)
+
+Components
+
+ProductCard.jsx → Name, price, description, countdown, live stock, Buy button
+
+Countdown.jsx → Sale timer
+
+HoldModal.jsx (optional for quantity selection)
+
+Toast.jsx → Alerts for success/error
+
+API Integration
+
+products.js → Fetch live products
+
+holds.js → Create hold
+
+React Query polling → Refresh every 5–10s
+
+UX Features
+
+Disable Buy button if stock = 0
+
+Show “Sold Out” state
+
+Toast/alert feedback for errors
+
+Defensive rendering (fallbacks if API empty)
+
+✅ Status: Mostly done. Need to handle live stock updates and checkout redirection.
+
+Phase 2 — Checkout Page
+
+Goal: Allow users to confirm orders within hold time (2 minutes).
+
+Pages
+
+/checkout/:orderId
+
+Components
+
+CheckoutCard.jsx → Shows product info, qty, price
+
+HoldCountdown.jsx → Live countdown for hold expiry
+
+ConfirmButton.jsx → Confirm order
+
+Expiry state → Disable confirm if time > hold
+
+API Integration
+
+GET /orders/:id → Fetch hold/order info
+
+POST /orders/:id/confirm → Confirm order
+
+Handle API errors → Hold expired / insufficient stock
+
+UX Features
+
+Countdown triggers visual changes on expiry
+
+Auto-redirect back to storefront after expiry
+
+Phase 3 — Admin Console
+
+Goal: Monitor stock, holds, confirmed orders, and sales analytics.
+
+Pages
+
+/admin
+
+Components
+
+ProductTable.jsx → Product stock, live stock, pending/confirmed/expired holds
+
+MetricsChart.jsx → Recharts/Chart.js showing sold vs expired
+
+RefreshButton or auto-refresh every 5s
+
+API Integration
+
+GET /admin/metrics → Fetch live stats
+
+Optional: WebSocket/SSE for push updates
+
+UX Features
+
+Sort/filter table by stock, status
+
+Highlight oversold attempts
+
+Responsive for desktop/mobile
+
+Phase 4 — Enhancements / Bonuses
+
+Optional but strong for interview points:
+
+Live stock without polling
+
+SSE / WebSocket
+
+Waitlist feature
+
+Users join queue if stock = 0
+
+Anti-bot throttling
+
+Max 2 holds/email/IP per 10 minutes (via Redis)
+
+UI polish
+
+Animations, hover effects, smooth countdown
+
+Toast notifications for hold expiry, stock updates
+
+Frontend Tech Stack Recap
+
+React + Vite + Tailwind
+
+React Query → Fetch + cache + polling
+
+Axios → API calls
+
+Recharts / Chart.js → Admin graphs
+
+Optional: Zustand/Context → Hold/order state across pages
